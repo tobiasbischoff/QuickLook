@@ -23,6 +23,8 @@ before_build:
     $env:GIT_TAG = git describe --always --tags
     
     nuget restore -verbosity detailed
+
+    msbuild "QuickLook.Native\QuickLook.Native64\QuickLook.Native64.vcxproj" /p:Configuration=Release /p:Platform=ARM64
 build:
   verbosity: minimal
 after_build:

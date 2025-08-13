@@ -119,4 +119,23 @@
         <ProjectReference Include="..\QuickLook.Common\QuickLook.Common.csproj" />
     </ItemGroup>
 
+  <ItemGroup>
+    <None Include="..\Build\Win32\Release\QuickLook.Native32.dll" Condition=" '$(Configuration)' == 'Release' ">
+      <Link>QuickLook.Native32.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Build\x64\Release\QuickLook.Native64.dll" Condition=" '$(Configuration)' == 'Release' ">
+      <Link>QuickLook.Native64.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Build\arm64\Release\QuickLook.NativeArm64.dll" Condition=" '$(Configuration)' == 'Release' ">
+      <Link>QuickLook.NativeArm64.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Build\Win32\Release\QuickLook.WoW64HookHelper.exe" Condition=" '$(Configuration)' == 'Release' ">
+      <Link>QuickLook.WoW64HookHelper.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

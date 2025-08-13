@@ -53,14 +53,34 @@ internal static class QuickLook
         CallingConvention = CallingConvention.Cdecl)]
     private static extern void GetCurrentSelectionNative_64([MarshalAs(UnmanagedType.LPWStr)] StringBuilder sb);
 
+    [DllImport("QuickLook.NativeArm64.dll", EntryPoint = "Init",
+        CallingConvention = CallingConvention.Cdecl)]
+    private static extern void Init_Arm64();
+
+    [DllImport("QuickLook.NativeArm64.dll", EntryPoint = "GetFocusedWindowType",
+        CallingConvention = CallingConvention.Cdecl)]
+    private static extern FocusedWindowType GetFocusedWindowTypeNative_Arm64();
+
+    [DllImport("QuickLook.NativeArm64.dll", EntryPoint = "GetCurrentSelection",
+        CallingConvention = CallingConvention.Cdecl)]
+    private static extern void GetCurrentSelectionNative_Arm64([MarshalAs(UnmanagedType.LPWStr)] StringBuilder sb);
+
     internal static void Init()
     {
         try
         {
-            if (App.Is64Bit)
-                Init_64();
-            else
-                Init_32();
+            switch (App.ProcessorArchitecture)
+            {
+                case Architecture.X64:
+                    Init_64();
+                    break;
+                case Architecture.Arm64:
+                    Init_Arm64();
+                    break;
+                default:
+                    Init_32();
+                    break;
+            }
         }
         catch (Exception e)
         {
@@ -72,7 +92,15 @@ internal static class QuickLook
     {
         try
         {
-            return App.Is64Bit ? GetFocusedWindowTypeNative_64() : GetFocusedWindowTypeNative_32();
+            switch (App.ProcessorArchitecture)
+            {
+                case Architecture.X64:
+                    return GetFocusedWindowTypeNative_64();
+                case Architecture.Arm64:
+                    return GetFocusedWindowTypeNative_Arm64();
+                default:
+                    return GetFocusedWindowTypeNative_32();
+            }
         }
         catch (Exception e)
         {
@@ -89,10 +117,18 @@ internal static class QuickLook
         {
             try
             {
-                if (App.Is64Bit)
-                    GetCurrentSelectionNative_64(sb);
-                else
-                    GetCurrentSelectionNative_32(sb);
+                switch (App.ProcessorArchitecture)
+                {
+                    case Architecture.X64:
+                        GetCurrentSelectionNative_64(sb);
+                        break;
+                    case Architecture.Arm64:
+                        GetCurrentSelectionNative_Arm64(sb);
+                        break;
+                    default:
+                        GetCurrentSelectionNative_32(sb);
+                        break;
+                }
             }
             catch (Exception e)
             {
